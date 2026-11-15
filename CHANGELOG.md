@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Adds word-XOR queries, for the welded trees lower bound of Carolan, Childs, Coudron, Gilani,
+  Miloschewsky and Podder, in the quantum aggregate:
+  - the word oracle `|i, a⟩ ↦ |i, a ⊕ x i⟩` on words `Hot κ` (`Quantum/WordOracle.lean`), unitary,
+    with the idle index and the blank answer fixed; runs (`wordState`), relational success
+    (`wordSuccessProb`) and its average (`FinDist.avgWordSuccessProb`); the purification
+    `FinDist.jointWordState`, which follows the algorithm and whose masked squared norm is the
+    average success; the controlled word query at the cost of one query (`ctrlWordQuery`); the
+    one-hot oracle as the word oracle of the one-hot codes; forward and inverse queries to a
+    permutation as one word query (`permWordInput`);
+  - the word oracle and the value oracle simulate each other at two queries per query
+    (`Quantum/WordSimulation.lean`): `exists_wordSim_of_value` for an injective encoding and
+    `exists_valueSim_of_word` for any encoding, with success transported exactly for every input
+    and every relation on outputs.
 - Adds subroutines for the graph collision algorithm of Cornelissen, Gilani, Kintali, Le Gall,
   Patro and Zhou, all general and part of the quantum aggregate:
   - adaptive programs with fixed budgets (`Quantum/Program.lean`): finite trees of realizable

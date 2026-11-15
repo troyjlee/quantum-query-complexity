@@ -84,7 +84,10 @@ theorem wordOracleMat_mem_unitaryGroup (x : ι → Hot κ) :
 /-- **The one-hot oracle is the word oracle of the one-hot codes.** -/
 theorem oneHotOracleMat_eq_wordOracleMat (a : ι → σ) :
     oneHotOracleMat (W := W) a = wordOracleMat (fun i => hotCode (a i)) := by
-  sorry
+  have hp : oneHotOraclePerm (W := W) a = wordOraclePerm (fun i => hotCode (a i)) := by
+    apply Equiv.ext
+    rintro ⟨(_ | i), t, w⟩ <;> rfl
+  exact congrArg qPerm hp
 
 /-! ## Runs and success -/
 
@@ -97,7 +100,11 @@ noncomputable def wordState (A : QAlg ι (Hot κ) O W) (x : ι → Hot κ) :
 /-- The state stays a unit vector. -/
 theorem wordState_isQState (A : QAlg ι (Hot κ) O W) (x : ι → Hot κ) (t : ℕ) :
     IsQState (wordState A x t) := by
-  sorry
+  induction t with
+  | zero => exact IsQState.mulVec (A.step_unitary 0) A.init_isQState
+  | succ t ih =>
+      exact IsQState.mulVec (A.step_unitary (t + 1))
+        (IsQState.mulVec (wordOracleMat_mem_unitaryGroup x) ih)
 
 /-- **The success probability** of `A` with `q` word queries to `x`, for a relation `Good` on
 outputs: the probability that the readout of the final state satisfies `Good`. -/
@@ -129,19 +136,24 @@ theorem jointWordState_succ (read : Ω → ι → Hot κ) (A : QAlg ι (Hot κ) 
     ρ.jointWordState read A (t + 1)
       = wsOp (A.step (t + 1)) (jOracle wordOracleMat (fun x : ρ.Supp => read x)
           (ρ.jointWordState read A t)) := by
-  sorry
+  funext x
+  simp only [jointWordState, ofWvec, wsOp, jOracle, wordState, Matrix.mulVec_smul]
 
 /-- The purification is a unit vector. -/
 theorem jNormSq_jointWordState (read : Ω → ι → Hot κ) (A : QAlg ι (Hot κ) O W) (t : ℕ) :
     jNormSq (ρ.jointWordState read A t) = 1 := by
-  sorry
+  rw [jNormSq_eq_sum_wvec, ← ρ.sum_mass_supp]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [jointWordState, wvec_ofWvec, (wordState_isQState _ _ _ : qNormSq _ = 1), mul_one]
 
 /-- **Average success is the squared norm of the masked purification.** -/
 theorem avgWordSuccessProb_eq_jNormSq_goodMask (A : QAlg ι (Hot κ) O W) (q : ℕ)
     (read : Ω → ι → Hot κ) (Good : Ω → O → Prop) [∀ ω, DecidablePred (Good ω)] :
     ρ.avgWordSuccessProb A q read Good
       = jNormSq (ρ.goodMask A.readout Good (ρ.jointWordState read A q)) := by
-  sorry
+  rw [avgWordSuccessProb, jNormSq_eq_sum_wvec, sum_mass_mul_eq_sum_supp]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [qNormSq_wvec_goodMask, jointWordState, wvec_ofWvec, wordSuccessProb]
 
 end FinDist
 
@@ -152,6 +164,14 @@ word-oracle factor, so it costs exactly one query. -/
 noncomputable def ctrlWordQuery (x : ι → Hot κ) :
     Matrix (QBasis ι (Hot κ) (CtrlWork ι W)) (QBasis ι (Hot κ) (CtrlWork ι W)) ℂ :=
   parkMat * (wordOracleMat x * parkMat)
+
+private theorem parkMat_mulVec_qBasis (p : QBasis ι (Hot κ) (CtrlWork ι W)) :
+    parkMat *ᵥ qBasis p = qBasis (parkMap p) :=
+  qPerm_mulVec_qBasis _ _
+
+private theorem wordOracleMat_mulVec_qBasis (x : ι → Hot κ) (p : QBasis ι (Hot κ) W) :
+    wordOracleMat x *ᵥ qBasis p = qBasis (wordOracleMap x p) :=
+  qPerm_mulVec_qBasis _ _
 
 /-- The controlled word query is unitary. -/
 theorem ctrlWordQuery_mem_unitaryGroup (x : ι → Hot κ) :
@@ -164,14 +184,18 @@ theorem ctrlWordQuery_qBasis_true (x : ι → Hot κ) (k : Option ι) (t : Optio
     (s : Option ι) (w : W) :
     ctrlWordQuery x *ᵥ qBasis ((k, t, (true, s, w)) : QBasis ι (Hot κ) (CtrlWork ι W))
       = wordOracleMat x *ᵥ qBasis (k, t, (true, s, w)) := by
-  sorry
+  rw [ctrlWordQuery, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+    parkMat_mulVec_qBasis, parkMap_true, wordOracleMat_mulVec_qBasis, parkMat_mulVec_qBasis]
+  cases k <;> rfl
 
 /-- **On the control-false sector with a blank slot the controlled word query is the
 identity**: the query is spent on the idle index. -/
 theorem ctrlWordQuery_qBasis_false (x : ι → Hot κ) (k : Option ι) (t : Option (Hot κ)) (w : W) :
     ctrlWordQuery x *ᵥ qBasis ((k, t, (false, none, w)) : QBasis ι (Hot κ) (CtrlWork ι W))
       = qBasis (k, t, (false, none, w)) := by
-  sorry
+  rw [ctrlWordQuery, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+    parkMat_mulVec_qBasis, parkMap_false, wordOracleMat_mulVec_qBasis, parkMat_mulVec_qBasis]
+  rfl
 
 /-! ## Permutation queries -/
 
