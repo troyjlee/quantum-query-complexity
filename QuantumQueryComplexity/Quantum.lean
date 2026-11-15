@@ -34,6 +34,8 @@ import QuantumQueryComplexity.Quantum.OneHot
 import QuantumQueryComplexity.Quantum.OneHotSimulation
 import QuantumQueryComplexity.Quantum.OneHotReadAll
 import QuantumQueryComplexity.Quantum.OneHotTransport
+import QuantumQueryComplexity.Quantum.WordOracle
+import QuantumQueryComplexity.Quantum.WordSimulation
 import QuantumQueryComplexity.Quantum.Tail
 import QuantumQueryComplexity.Quantum.KronLift
 import QuantumQueryComplexity.Quantum.Postcomp
@@ -201,6 +203,8 @@ Layers, in dependency order:
 | `Simulation` | **oracle simulation**: transposition ↔ XOR at two queries per query |
 | `OneHot` | **Milestone G**: the canonical one-hot XOR oracle model (`Hot σ`, `oneHotQQueryOn`) |
 | `OneHotSimulation` | **Milestone G**: transposition ↔ one-hot XOR, direct, two queries per query |
+| `WordOracle` | word-XOR queries (`Hot κ` answers): runs, relational and average success, purification, controlled and permutation queries |
+| `WordSimulation` | word oracle ↔ value oracle through an encoding, two queries per query |
 | `OneHotReadAll` | **Milestone G**: exact `|ι|`-query one-hot read-all, `oneHotQQueryOn ≤ |ι|` |
 | `OneHotTransport` | native ↔ one-hot transport of bounds; the exact read-all cap |
 | `Tail` | the union-bound and majority-tail counts of the independent-run analysis |
