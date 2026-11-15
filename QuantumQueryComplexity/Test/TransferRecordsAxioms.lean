@@ -21,7 +21,9 @@ the record-count bound, the polynomial-method consistency check, the record budg
 bits, hidden-problem transfer, knowledge and query gain, the lower-bound framework, and the
 oracles over `Z_q` with the phase-oracle model and Fourier analysis on `Z_qⁿ`), and Zhandry's
 compressed oracle (Layer E: compression as a relabelling of the records, progress measures, the
-comparison with knowledge, and Search under the uniform distribution).
+comparison with knowledge, and Search under the uniform distribution), and word-XOR queries (the
+word oracle and its purification, controlled word queries, and the simulations against the value
+oracle).
 -/
 
 open QuantumQueryComplexity.AxiomAudit
@@ -62,7 +64,9 @@ open QuantumQueryComplexity.AxiomAudit
     QuantumQueryComplexity.Quantum.Transfer.Verifier,
     QuantumQueryComplexity.Quantum.Transfer.Comparison,
     QuantumQueryComplexity.Quantum.Transfer.BBBV,
-    QuantumQueryComplexity.Quantum.AdaptiveRun]
+    QuantumQueryComplexity.Quantum.AdaptiveRun,
+    QuantumQueryComplexity.Quantum.WordOracle,
+    QuantumQueryComplexity.Quantum.WordSimulation]
   pins [
     QuantumQueryComplexity.FinDist.lemma_4_2,
     QuantumQueryComplexity.jInner_le_of_le,
@@ -199,7 +203,18 @@ open QuantumQueryComplexity.AxiomAudit
     QuantumQueryComplexity.avgZqSuccessProb_search_le,
     QuantumQueryComplexity.avgSuccessProb_search_le,
     QuantumQueryComplexity.le_of_avgZqSuccessProb_search,
-    QuantumQueryComplexity.le_of_avgSuccessProb_search]
+    QuantumQueryComplexity.le_of_avgSuccessProb_search,
+    QuantumQueryComplexity.wordOracleMat_mem_unitaryGroup,
+    QuantumQueryComplexity.oneHotOracleMat_eq_wordOracleMat,
+    QuantumQueryComplexity.wordState_isQState,
+    QuantumQueryComplexity.FinDist.jointWordState_succ,
+    QuantumQueryComplexity.FinDist.jNormSq_jointWordState,
+    QuantumQueryComplexity.FinDist.avgWordSuccessProb_eq_jNormSq_goodMask,
+    QuantumQueryComplexity.ctrlWordQuery_mem_unitaryGroup,
+    QuantumQueryComplexity.ctrlWordQuery_qBasis_true,
+    QuantumQueryComplexity.ctrlWordQuery_qBasis_false,
+    QuantumQueryComplexity.exists_wordSim_of_value,
+    QuantumQueryComplexity.exists_valueSim_of_word]
 
 /-- error: axiom audit: `sorryAx` depends on the forbidden axiom(s) [sorryAx]. -/
 #guard_msgs in
