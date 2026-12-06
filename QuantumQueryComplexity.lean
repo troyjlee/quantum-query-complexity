@@ -80,6 +80,7 @@ import QuantumQueryComplexity.LearningGraph.Cut
 import QuantumQueryComplexity.LearningGraph.Dual
 import QuantumQueryComplexity.LearningGraph.ArcSystem
 import QuantumQueryComplexity.LearningGraph.BlockSys
+import QuantumQueryComplexity.LearningGraph.Extended
 import QuantumQueryComplexity.ED.Defs
 import QuantumQueryComplexity.ED.Flow
 import QuantumQueryComplexity.ED.Count
@@ -168,8 +169,9 @@ with the lower-bound transfer; `Quantum/AlphabetPolynomialMethod.lean`: the same
 alphabet in the one-hot variables `δ_{i,j} = [a i = j]`; `Quantum/Records/BooleanDegree.lean`
 re-derives the amplitude bound from the record decomposition of the uniform distribution), with
 the approximation theory it needs (`Polynomial/Markov.lean`: Markov's and Bernstein's
-inequalities; `Polynomial/IntegerGrid.lean`: two explicit cases of Paturi's theorem), and block
-arc systems for promise duals (`LearningGraph/BlockSys.lean`).
+inequalities; `Polynomial/IntegerGrid.lean`: two explicit cases of Paturi's theorem), block
+arc systems for promise duals (`LearningGraph/BlockSys.lean`), and extended learning graphs
+(`LearningGraph/Extended.lean`).
 
 `Test/LibraryBoundary.lean` checks that this library's imports stay within
 Lean, Mathlib, and `QuantumQueryComplexity`.

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Adds extended learning graphs (Carette, Laurière and Magniez, STACS 2017, Definitions 3.1–3.2
+  and Theorem 3.3) for promise problems (`LearningGraph/Extended.lean`): `ExtLearningGraph`, with
+  separate negative and positive edge weights that agree wherever the two inputs first separate,
+  the cut identity `ExtLearningGraph.sum_cut`, and `ExtLearningGraph.hasDualOn` (negative and
+  positive complexities at most `C₀` and `C₁` give a promise dual of cost `√(C₀ C₁)`), through
+  the library's arc systems. `ExtLearningGraph.ofPaths` builds one from a path for each positive
+  input, the form a classical query strategy takes (Lin–Lin, Beigi–Taghavi). Audited and pinned in
+  `Test/AdversaryAxioms.lean`.
+
 - Adds the polynomial method over a finite alphabet and the approximation theory for
   symmetrization arguments (groundwork for the collision lower bound of Kutin, Theory of
   Computing 1 (2005), in the downstream problems repository):
