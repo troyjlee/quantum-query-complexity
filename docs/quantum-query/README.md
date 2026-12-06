@@ -119,7 +119,7 @@ infimum defining query complexity.
 | --- | --- |
 | Adversary definitions and spectral estimates | `Defs`, `Spectral`, `Basic`, `Dual`, `Promise/Defs` |
 | Strong duality and composition | `Duality/`, `Composition/`, `Relational/`, `DualCompose` |
-| Reusable dual constructions | `HasDual`, `Weighted*`, `Promise/`, `Scan/`, `Adaptive`, `DecisionTree`, `PredictionTree*`, `TreeSearch/`, `LearningGraph/` (including block arc systems, `BlockSys`) |
+| Reusable dual constructions | `HasDual`, `Weighted*`, `Promise/`, `Scan/`, `Adaptive`, `DecisionTree`, `PredictionTree*`, `TreeSearch/`, `LearningGraph/` (including block arc systems, `BlockSys`, and extended learning graphs, `ExtLearningGraph`) |
 | Quantum states, algorithms and extraction | `Quantum/FiniteHilbert`, `Oracle`, `Algorithm`, `Complexity`, `UniformExtraction`, `UniformHasDual`, `DualAlgorithm` |
 | Lower bounds and oracle simulations | `Quantum/LowerBound/`, `Characterization`, `Simulation`, `OneHot*` |
 | Polynomial method | `Polynomial/` (including Markov/Bernstein and integer-grid bounds), `Quantum/PolynomialMethod`, `XorPolynomialMethod`, `PolynomialLowerBound`, `AlphabetPolynomialMethod` |

@@ -102,6 +102,7 @@ or a result is a repository-specific synthesis, that is stated explicitly.
 | Markov and Bernstein inequalities: `abs_derivative_eval_one_le`, `abs_derivative_eval_le_markov`, `abs_derivative_eval_le_bernstein` | Classical (A. A. Markov; S. N. Bernstein); Mathlib's Chebyshev extremal theorem `Polynomial.Chebyshev.eval_iterate_derivative_le_of_forall_abs_le_one`; [Markov](../../QuantumQueryComplexity/Polynomial/Markov.lean) | The endpoint form `\|P'(1)\| ≤ d²` is sharp. The interval form has constant `4` (sharp: `2`), and Bernstein's inequality is proved only at the centre of an interval, with constant `3` (sharp: `1`), from Markov's inequality applied to the odd part. This is a change of proof; the pointwise interior form `d/√(1 - x²)` is not formalized. |
 | Polynomials bounded on an integer grid: `sq_natDegree_ge_of_endpoint_jump`, `natDegree_ge_of_center_bump` | [Paturi], as quoted in [Kutin], Theorem 2.1; [IntegerGrid](../../QuantumQueryComplexity/Polynomial/IntegerGrid.lean) | Two special cases with explicit constants: a jump between the first two grid points gives `min((K-1)/4, c(K-1)/(8B)) ≤ d²`; a bump of size `5` within `2` of the centre gives `L ≤ 2000 d`. The general bound `Ω(√((ξ-a+1)(b-ξ+1)))` is not formalized. The proofs (Markov, Bernstein at the centre, a crude Lagrange bound and polynomial damping) are not Paturi's. |
 | Block arc systems and certifying paths: `BlockSys.arcSys`, `BlockSys.arcSys_cross`, `BlockSys.arcSys_cost_neg`, `BlockSys.arcSys_cost_pos`, `posCost_le_of_budget`, `hasDualOn_of_paths` | Generalizes the `ArcSystem` row; [BlockSys](../../QuantumQueryComplexity/LearningGraph/BlockSys.lean) | Blocks load a set of positions in a fixed order, with one conductance read from the record on the block's incoming set; weighted block paths that telescope give a promise dual of cost `√(N Q)`. Moved from the downstream triangle upper bound and generalized from total functions read by `id` to promise problems with an arbitrary observation map. A library construction with no paper attribution. |
+| Extended learning graphs: `ExtLearningGraph`, `ExtLearningGraph.sum_cut`, `ExtLearningGraph.toArcSystem`, `ExtLearningGraph.hasDualOn`, `ExtLearningGraph.ofPaths`, `ExtLearningGraph.ofPaths_posComplexity` | [CLM], Definitions 3.1–3.2 and Theorem 3.3; [Extended](../../QuantumQueryComplexity/LearningGraph/Extended.lean) | Negative and positive complexities `C₀`, `C₁` give a promise dual of cost `√(C₀C₁)`; the query count is the library's extraction. Weaker hypotheses than [CLM]: the weights may depend on the input arbitrarily (not only through `label (head e)`), the graph need not be acyclic, and the flow need not be nonnegative. `ofPaths`: one path for each positive input, the form of a classical query strategy ([BT]). |
 
 The last six rows of the first group were added on 4 November 2026. They were checked against the
 [CGZ] manuscript and [Bel26]; that review was AI-assisted, not independent
@@ -138,6 +139,8 @@ human peer review.
   distinctness*, [arXiv:quant-ph/0311001v8][Ambainis] (2005).
 - **[BT]** Salman Beigi and Leila Taghavi, *Quantum Speedup Based on Classical
   Decision Trees*, [arXiv:1905.13095v3][BT] (2020).
+- **[CLM]** Titouan Carette, Mathieu Laurière and Frédéric Magniez, *Extended learning graphs for
+  triangle finding*, STACS 2017, [arXiv:1609.07786][CLM]; the numbering is the arXiv version's.
 - **[ABBLS]** Jonathan Allcock, Jinge Bao, Aleksandrs Belovs, Troy Lee and
   Miklos Santha, *On the quantum time complexity of divide and conquer*,
   [arXiv:2311.16401v1][ABBLS] (2023).
@@ -175,6 +178,7 @@ human peer review.
 [Belovs-ED]: https://arxiv.org/abs/1204.5074v1
 [Ambainis]: https://arxiv.org/abs/quant-ph/0311001v8
 [BT]: https://arxiv.org/abs/1905.13095v3
+[CLM]: https://arxiv.org/abs/1609.07786
 [ABBLS]: https://arxiv.org/abs/2311.16401v1
 [DH]: https://arxiv.org/abs/quant-ph/9607014v2
 [Bel26]: https://arxiv.org/abs/2604.05133v2
