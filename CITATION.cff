@@ -10,6 +10,7 @@ authors:
     affiliation: "University of Technology Sydney"
 license: Apache-2.0
 repository-code: "https://github.com/troyjlee/quantum-query-complexity"
+doi: 10.5281/zenodo.25011846
 keywords:
   - Lean 4
   - Mathlib
