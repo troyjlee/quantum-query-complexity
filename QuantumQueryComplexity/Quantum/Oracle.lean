@@ -26,7 +26,7 @@ Why this oracle rather than `|i⟩|s⟩ ↦ |i⟩|s ⊕ a i⟩`:
 * it is a permutation of the basis, hence unitary for free, and an
   **involution**, so query and unquery are literally the same matrix;
 * the idle index gives controlled queries at no extra cost, which is what the
-  phase-detection circuit of the upper bound will need;
+  phase-detection circuit of the upper bound uses;
 * on a blank answer register it returns the value coherently, which is all the
   lower bound's query decomposition uses.
 

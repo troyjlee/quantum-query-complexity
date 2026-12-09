@@ -16,7 +16,8 @@ definition needed is
 
 the probability of announcing `o`.  Deferring all measurements to the end is
 without loss of generality in the query model, and general POVMs are not needed
-for the characterization (see the plan, §"Design Decisions").
+for the characterization: the workspace may be any finite type, so a general
+measurement can be folded into the last unitary.
 
 The companion definition `qRestrict p o ψ` is the unnormalized post-measurement
 state; it is what turns statements about probabilities into statements about
