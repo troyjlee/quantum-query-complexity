@@ -92,3 +92,5 @@ attribution. Preparation and local checking do not register a Palomar entry.
 Apache License 2.0. Formalization by Troy Lee, with AI-assisted development
 using Claude and Codex. [CITATION.cff](CITATION.cff) provides citation metadata;
 the paper correspondence credits the underlying mathematical sources.
+Releases are archived on Zenodo: [doi:10.5281/zenodo.25011846](https://doi.org/10.5281/zenodo.25011846)
+covers all versions, and each release has its own DOI.
