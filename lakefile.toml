@@ -1,5 +1,5 @@
 name = "QuantumQueryComplexity"
-version = "0.1.0"
+version = "0.2.0"
 description = "Quantum query algorithms, adversary bounds, and the polynomial method in Lean"
 license = "Apache-2.0"
 homepage = "https://github.com/troyjlee/quantum-query-complexity"

@@ -15,7 +15,7 @@ maps the results to their papers and records differences in scope and proof.
 
 ## Use in another Lean project
 
-Version `0.1.0` uses Lean **4.35.0-rc2** and Mathlib commit
+Version `0.2.0` uses Lean **4.35.0-rc2** and Mathlib commit
 `065356127b1dc0016f66b7283ce0ce2c4055aa55`. Use the same Lean toolchain and,
 if your project already requires Mathlib, the same Mathlib revision.
 
@@ -25,7 +25,7 @@ Add this dependency to your `lakefile.toml`:
 [[require]]
 name = "QuantumQueryComplexity"
 git = "https://github.com/troyjlee/quantum-query-complexity"
-rev = "v0.1.0"
+rev = "v0.2.0"
 ```
 
 Then run `lake update` and `lake exe cache get`. A committed
@@ -92,3 +92,5 @@ attribution. Preparation and local checking do not register a Palomar entry.
 Apache License 2.0. Formalization by Troy Lee, with AI-assisted development
 using Claude and Codex. [CITATION.cff](CITATION.cff) provides citation metadata;
 the paper correspondence credits the underlying mathematical sources.
+Releases are archived on Zenodo: [doi:10.5281/zenodo.25011846](https://doi.org/10.5281/zenodo.25011846)
+covers all versions, and each release has its own DOI.

@@ -30,6 +30,8 @@ import QuantumQueryComplexity.Quantum.HadamardTest
 import QuantumQueryComplexity.Quantum.UpperBound
 import QuantumQueryComplexity.Quantum.XorOracle
 import QuantumQueryComplexity.Quantum.Simulation
+import QuantumQueryComplexity.Quantum.PlainOracle
+import QuantumQueryComplexity.Quantum.PlainSimulation
 import QuantumQueryComplexity.Quantum.OneHot
 import QuantumQueryComplexity.Quantum.OneHotSimulation
 import QuantumQueryComplexity.Quantum.OneHotReadAll
@@ -115,6 +117,8 @@ import QuantumQueryComplexity.Quantum.Amplitude.CoherentPrep
 import QuantumQueryComplexity.Quantum.RoutineClose
 import QuantumQueryComplexity.Quantum.PromiseOr
 import QuantumQueryComplexity.Quantum.IndexCopy
+import QuantumQueryComplexity.Quantum.ReadGadget
+import QuantumQueryComplexity.Quantum.DecisionTree
 import QuantumQueryComplexity.Quantum.JointState.Basic
 import QuantumQueryComplexity.Quantum.JointState.Conditioning
 import QuantumQueryComplexity.Quantum.JointState.Oracle
@@ -124,6 +128,7 @@ import QuantumQueryComplexity.Quantum.Records.Resolvent
 import QuantumQueryComplexity.Quantum.Records.CondExp
 import QuantumQueryComplexity.Quantum.Records.Resampling
 import QuantumQueryComplexity.Quantum.Records.CondBern
+import QuantumQueryComplexity.Quantum.Records.ReadPhase
 import QuantumQueryComplexity.Quantum.Records.Interaction
 import QuantumQueryComplexity.Quantum.Records.PhaseCommutator
 import QuantumQueryComplexity.Quantum.Records.SumProjections
@@ -136,6 +141,8 @@ import QuantumQueryComplexity.Quantum.Records.BiasedBudget
 import QuantumQueryComplexity.Quantum.Records.HiddenTransfer
 import QuantumQueryComplexity.Quantum.Records.Knowledge
 import QuantumQueryComplexity.Quantum.Records.Framework
+import QuantumQueryComplexity.Quantum.AddOracle
+import QuantumQueryComplexity.Quantum.AddSimulation
 import QuantumQueryComplexity.Quantum.ZqOracle
 import QuantumQueryComplexity.Quantum.ZqSimulation
 import QuantumQueryComplexity.Quantum.Records.ZqRecords
@@ -149,6 +156,7 @@ import QuantumQueryComplexity.Quantum.Transfer.Endpoint
 import QuantumQueryComplexity.Quantum.Transfer.Verifier
 import QuantumQueryComplexity.Quantum.Transfer.Comparison
 import QuantumQueryComplexity.Quantum.Transfer.BBBV
+import QuantumQueryComplexity.Quantum.Transducer
 set_option linter.style.header false
 
 /-!
@@ -160,7 +168,7 @@ nothing of the classical development beyond the five shared foundation
 modules (`Test/StreamBoundary.lean` enforces it), so
 `lake build QuantumQueryComplexity.Quantum` builds the quantum layer alone.
 The files that need both hierarchies live beside it: the library's own
-(`Characterization`, `UniformHasDual`, the rectangular adversary bound
+(`Characterization`, `UniformHasDual`, `DualAlgorithm`, the rectangular adversary bound
 `LowerBound/Rect`, the classic-example `*Applications` and their `Acceptance*`
 pins) are imported by the library root `QuantumQueryComplexity.lean`.
 `Characterization.lean` has both the `1/16` and the conventional `1/3`
@@ -201,12 +209,16 @@ Layers, in dependency order:
 | `UpperBound` | **the dual-to-algorithm extraction**: `Q_{1/16}(f) ≤ 8192(1 + 4√|σ|·c)` |
 | `XorOracle` | the standard Boolean XOR oracle, and its query model (`xorQQueryOn`) |
 | `Simulation` | **oracle simulation**: transposition ↔ XOR at two queries per query |
+| `PlainOracle` | the standard XOR oracle on the literal basis `ι × Bool × W`, and its model |
+| `PlainSimulation` | **standard XOR ≡ library XOR**: equal query counts for nonempty `ι` |
 | `OneHot` | **Milestone G**: the canonical one-hot XOR oracle model (`Hot σ`, `oneHotQQueryOn`) |
 | `OneHotSimulation` | **Milestone G**: transposition ↔ one-hot XOR, direct, two queries per query |
 | `WordOracle` | word-XOR queries (`Hot κ` answers): runs, relational and average success, purification, controlled and permutation queries |
 | `WordSimulation` | word oracle ↔ value oracle through an encoding, two queries per query |
 | `OneHotReadAll` | **Milestone G**: exact `|ι|`-query one-hot read-all, `oneHotQQueryOn ≤ |ι|` |
 | `OneHotTransport` | native ↔ one-hot transport of bounds; the exact read-all cap |
+| `AddOracle` | the additive oracle `|i, c⟩ ↦ |i, c + aᵢ⟩` over a finite abelian group, and its query model (`addQQueryOn`) |
+| `AddSimulation` | transposition ↔ additive oracle, two queries per query, for every relation |
 | `Tail` | the union-bound and majority-tail counts of the independent-run analysis |
 | `KronLift` | lifting an operator along a factorizing equivalence; split states |
 | `Postcomp` | classical postprocessing of the readout is free (`qQueryOn_postcomp_le`) |
@@ -281,7 +293,10 @@ Layers, in dependency order:
 | `RoutineClose` | **approximate preparations inside larger routines**: errors add and phases multiply under composition; lifting along an oracle-compatible split and query-free unitaries keeps the error and the phase |
 | `PromiseOr` | **combining one-sided promise tests with unequal costs** (variable-time search by dyadic classes): `Õ(√(∑ q_i²))` with explicit constant and logarithms |
 | `IndexCopy` | **copied input bits cost one query each** in the value-oracle model (`Realizes.reindex`, any `φ : κ → ι`) |
+| `ReadGadget` | **reads-controlled unitaries**: at control `c`, apply `M c (readAnswers addr x c)` to the target (slot `j`: `some (x i)` at `addr c j = some i`, blank at an idle address), by one fixed routine of exactly `2k` swap queries on the parked sector (`exists_readGadget`); free lifts of fixed unitaries (`readLift`) |
+| `DecisionTree` | **decision trees over the swap oracle** (`ReadTree`): a tree of depth `≤ T` with a nonempty output type is realized with exactly `T` queries as a point mass (`ReadTree.realizes`); **derived oracles**: letters computed by trees of depth `≤ T`, `0 < T`, are simulated at `2T` queries per query by one algorithm for every query count, same success for every relation (`exists_treeSim`, `Realizes.treeSim`, non-adaptive `exists_readsSim` with `0 < k`) |
 | `Walk/Chain` | reversible chains and the discriminant (`disc_herm`, `disc_r`, `r_unit`); complete resampling (gap `1`) and the lazy two-state chain (gap `2p`) |
+| `Transducer` | **transducers** [BJY23, Theorem 5.5]: from a catalyst identity `S(ξ + v) = τ + v` (`Transduces`; privacy is a predicate on basis states) to one fixed routine of `K · R.len` queries (uniform clock, `K` controlled runs of `R`, cyclic clock advance on the private part) mapping `|0⟩ ⊗ ξ` to within `2‖v‖/√K` of `|0⟩ ⊗ τ` for every catalyst `v`; the matrix form `Transducer.circuit` |
 
 Two different notions of amplification live here: `Amplify` is classical *majority*
 amplification of a Boolean answer (error reduction by repetition); `Amplitude/*` is

@@ -15,6 +15,156 @@
     (`Quantum/WordSimulation.lean`): `exists_wordSim_of_value` for an injective encoding and
     `exists_valueSim_of_word` for any encoding, with success transported exactly for every input
     and every relation on outputs.
+  The welded trees prototype in the problems repository (`WeldedTrees/WordOracle.lean`) defines
+  eight of these names under `open QuantumQueryComplexity`; it should delete its copies when its
+  library pin moves past this change.
+
+## 0.2.0
+
+- Adds extended learning graphs (Carette, Laurière and Magniez, STACS 2017, Definitions 3.1–3.2
+  and Theorem 3.3) for promise problems (`LearningGraph/Extended.lean`): `ExtLearningGraph`, with
+  separate negative and positive edge weights that agree wherever the two inputs first separate,
+  the cut identity `ExtLearningGraph.sum_cut`, and `ExtLearningGraph.hasDualOn` (negative and
+  positive complexities at most `C₀` and `C₁` give a promise dual of cost `√(C₀ C₁)`), through
+  the library's arc systems. `ExtLearningGraph.ofPaths` builds one from a path for each positive
+  input, the form a classical query strategy takes (Lin–Lin, Beigi–Taghavi). Audited and pinned in
+  `Test/AdversaryAxioms.lean`.
+
+- Adds the polynomial method over a finite alphabet and the approximation theory for
+  symmetrization arguments (groundwork for the collision lower bound of Kutin, Theory of
+  Computing 1 (2005), in the downstream problems repository):
+  - `Quantum/AlphabetPolynomialMethod.lean`: in the one-hot variables `δ_{i,j} = [a i = j]`
+    (`oneHot`), the amplitudes of a `t`-query native-oracle algorithm have degree `≤ t`
+    (`QAlg.hasOneHotAmpPoly_state`; representation required only at the one-hot points), output
+    probabilities are polynomials of total degree `≤ 2t` exactly at every input
+    (`QAlg.exists_probability_polynomial_oneHot`, `QAlg.exists_event_polynomial_oneHot`), and a
+    bounded-error algorithm gives an approximating polynomial with values in `[0, 1]` at every
+    input (`ComputesWithErrorOn.exists_approx_polynomial_oneHot`); the lower-bound interface
+    `OneHotPolyObstructionOn`, `lt_two_mul_of_computes_oneHot`, `lt_two_mul_qQueryOn_oneHot`,
+    `lt_two_mul_qQueryOn_oneHot_of_det`. The Boolean API is unchanged.
+  - `Polynomial/Markov.lean`: Markov's inequality at the endpoint (`|P'(1)| ≤ d²`, from Mathlib's
+    Chebyshev extremal theorem) and on an interval (`4 d² B / (β - α)`), and Bernstein's inequality
+    at the centre of an interval (`3 d B / r`).
+  - `Polynomial/IntegerGrid.lean`: two explicit cases of Paturi's theorem for polynomials bounded on
+    an integer grid: a jump between the first two points (`sq_natDegree_ge_of_endpoint_jump`) and a
+    bump of size `5` near the centre, which forces degree `≥ L / 2000`
+    (`natDegree_ge_of_center_bump`).
+  - Acceptance checks in `Test/AlphabetPolynomial.lean`; audited and pinned in
+    `Test/PolynomialAxioms.lean`.
+
+- Adds block arc systems for promise duals (`LearningGraph/BlockSys.lean`): blocks that load a set
+  of positions in a fixed order with one conductance read from the record on the block's incoming
+  set (`BlockSys`, `BlockSys.arcSys`), the in-block telescoping, cross sum and cost formulas, path
+  masses and budgets, and `hasDualOn_of_paths` (weighted block paths that telescope give a promise
+  dual of cost `√(N Q)`). Moved from the downstream triangle upper bound and generalized from total
+  functions read by `id` to an arbitrary observation map `read`. Audited and pinned in
+  `Test/AdversaryAxioms.lean`.
+
+- Adds the standard XOR oracle on the literal basis `ι × Bool × W`, with no idle query index or
+  blank answer, and proves it equivalent to the library's XOR model:
+  - the model (`Quantum/PlainOracle.lean`, namespace `QuantumQueryComplexity.Plain`): the oracle
+    `|i, b, w⟩ ↦ |i, b ⊕ a i, w⟩` (`plainOracleMat`), algorithms `PAlg` with their states
+    `PAlg.state`, `PlainComputesWithErrorOn`, `PlainQueryCounts`, `plainQQueryOn`;
+  - the equivalence (`Quantum/PlainSimulation.lean`): a standard algorithm is a library XOR
+    algorithm on the same workspace (`Plain.PAlg.toXor`), and a library XOR algorithm is simulated
+    by a standard one whose workspace is its basis (`QAlg.toPlain`), both with the same number of
+    queries and the same output distribution after every query (`Plain.qProb_toXor_state`,
+    `Plain.qProb_toPlain_state`, and `Plain.xorComputes_toXor`, `Plain.plainComputes_toPlain` for
+    deciders); hence equal query counts and complexities for every nonempty index type
+    (`Plain.plainQueryCounts_eq`, `Plain.plainQQueryOn_eq`), and the adversary characterization on
+    the literal basis (`Plain.plainQQuery_characterized_by_advPM`, in the integration file
+    `Quantum/Characterization.lean`);
+  - audited and pinned in `Test/AdversaryAxioms.lean`.
+
+- Adds transducers [BJY23, Theorem 5.5] (`Quantum/Transducer.lean`): a matrix `S` transduces a
+  public `ξ` into a public `τ` with a private catalyst `v` if `S (ξ + v) = τ + v` (`Transduces`;
+  privacy is a predicate on basis states). The algorithm as a matrix, `Transducer.circuit K S priv`
+  (Fourier-prepared clock of size `K`, `K` rounds of "`S` on clock branch `t`, then advance the
+  clock cyclically on private basis states", Fourier step undone), is unitary for unitary `S`
+  (`Transducer.circuit_mem_unitaryGroup`), runs the catalyst exactly (`Transducer.loop_catalyst`),
+  and maps `|0⟩ ⊗ ξ` to within `2‖v‖/√K` of `|0⟩ ⊗ τ` (`Transducer.circuit_close`). Routine form:
+  for a routine `R` and `0 < K`, one routine on `ClockWork ι K W`, fixed before the input, with
+  exactly `K · R.len` queries and the same error for every input and every catalyst
+  (`exists_transducerRoutine`; its action on the clocked sector, `exists_transducerRoutine_encoded`;
+  for a matrix `S`, possibly input-dependent, realized by `R` along an injective embedding,
+  `exists_transducerRoutine_of_realizes`, with `Transducer.embedVia`). Acceptance tests in
+  `Test/Transducer.lean`: [BJY23, Example 5.3] with exact outputs at `K = 1, 2`, the clock direction
+  at `K = 3`, a one-query and a realized transducer. Audited and pinned in
+  `Test/AdversaryAxioms.lean`.
+
+- Adds query gadgets, decision trees and derived oracles for the swap oracle:
+  - `Quantum/ReadGadget.lean`: reads-controlled unitaries. For addresses `addr c j : Option ι`
+    (`j < k`) chosen by a control value `c` and unitaries `M c s` on a target register, one
+    routine fixed before the input makes exactly `2k` queries and acts on the parked sector
+    (query registers idle and blank, scratch blank) as
+    `|c⟩|d⟩ ↦ |c⟩ M(c, readAnswers addr x c)|d⟩` for every input, slot `j` of the answers being
+    `some (x i)` at `addr c j = some i` and blank at an idle address (`exists_readGadget`,
+    `readGadget`, `readCtrlMat`, `readPark`); free lifts of fixed unitaries on the control and
+    target registers (`readLift`).
+  - `Quantum/DecisionTree.lean`: decision trees `ReadTree ι σ O` reading an input `ι → σ`
+    (`eval`, `depth`, `bind`, non-adaptive `reads`). A tree of depth at most `T` with a nonempty
+    output type is realized with exactly `T` queries, its output a point mass
+    (`ReadTree.realizes`). Derived oracles: if every letter of `y` is computed from `x` by a tree
+    of depth at most `T > 0`, every algorithm querying `y` has a simulation, fixed before the
+    input and the query count, with `2Tq` queries to `x` and the same success probability for
+    every relation on outputs (`exists_treeSim`, `treeInput`; for outcome laws
+    `Realizes.treeSim`; non-adaptive reads, `0 < k`, `2kq` queries, `exists_readsSim`).
+  - audited and pinned in `Test/AdversaryAxioms.lean`.
+
+- Adds elementary facts used by the triangle and four-cycle lower bounds of the problems
+  repository, moved there from their private helpers (statements unchanged up to names):
+  - events (`JointState/Conditioning.lean`): `FinDist.probOf_congr`, `FinDist.probOf_pos_of_mem`,
+    `FinDist.probOf_not` (`ρ(¬s) = 1 − ρ(s)`), `FinDist.probOf_le_of_imp` (monotonicity on the
+    support), `FinDist.probOf_le_sum` (the union bound);
+  - the product measure (`Records/Domination.lean`): `sum_bernMass_and_eq_mul` (events on
+    complementary coordinates are independent), `sum_bernMass_eq_pow_card` (all of `S` present
+    with probability `p^|S|`); and `CondBern.mass_of_avoids` (`Records/CondBern.lean`);
+  - workspace vectors (`JointState/Basic.lean`): `FinDist.wvec_add`, `FinDist.wvec_sub`,
+    `FinDist.wvec_smul`, `FinDist.wvec_sum`, `FinDist.wvec_diagonal_mul`, `FinDist.eq_of_wvec`,
+    `FinDist.sum_ite_eq_one`, `jNormSq_smul`, `normSq_finsetSum_le` and `jNormSq_finsetSum_le`
+    (Cauchy–Schwarz for finite sums), `jNormSq_add_finsetSum_le`, `sum_comp_le_sum_of_injective`;
+    `FinDist.sum_ite_mul_wvec` (`Records/CondBern.lean`); `FinDist.jNormSq_condDiff_mul_le` (the
+    conditional difference is a contraction, `Records/CondExp.lean`);
+  - the new module `Records/ReadPhase.lean`: `FinDist.wvec_readPhase_mul` and
+    `FinDist.wvecAt_readPhase_mul` (the input phase multiplies workspace vectors by `(−1)^{x_e}`).
+  The names differ from the downstream private ones, so files that still keep their copies under
+  `open QuantumQueryComplexity` remain unambiguous.
+
+- Adds arc-system duals (`LearningGraph/ArcSystem.lean`): a dual adversary solution for a Boolean
+  function on a promise built from arcs, each with a queried index, input-dependent states in a
+  finite type and amplitude vectors with finitely many components (`ArcSystem`). A feasible arc
+  system (`ArcSystem.Feasible`: the cross sum of every positive and every negative input is `1`)
+  whose inputs all have cost `∑_e ∑_c amp² ≤ b` gives `HasDualOn read f b`
+  (`ArcSystem.hasDualOn`); `ArcSystem.cost_le_sum_stages` bounds the cost stage by stage. The
+  learning-graph theorem is re-derived as a special case (`LGFlow.toArcSystem`,
+  `LGFlow.hasDual_of_arcSystem`, same statement as `LGFlow.hasDual`). Intended for the
+  k-distinctness dual of Belovs (FOCS 2012, Section 6), whose states hide values and whose
+  negative-input amplitudes depend on the input, which a learning-graph flow does not allow.
+- Adds `Quantum/DualAlgorithm.lean`: `exists_alg_of_hasDualOn` (an algorithm with error `1/16` and
+  exactly `⌊8192 (1 + c)⌋` queries from a promise dual of cost `c ≥ 0`) and `exists_alg_amplify`
+  (error `2^{-s}` with `4 s q` queries, any nonempty output type), moved unchanged in statement from
+  the minimum-cut upper bound of the problems repository. A downstream file that keeps its own
+  copies under `open QuantumQueryComplexity` should delete them to avoid ambiguous names.
+
+- Adds additive oracles over a finite abelian group and their query model
+  (`Quantum/AddOracle.lean`, `Quantum/AddSimulation.lean`):
+  - for `[AddCommGroup G] [Fintype G]` and `a : ι → G`, the oracle `|i, c⟩ ↦ |i, c + aᵢ⟩`
+    (`addOracleMat`); `addOracleMap`, `addOraclePerm`, `addOracleMat` and
+    `addOracleMat_mem_unitaryGroup` are generalized from `ZMod q` (existing in-tree uses still
+    compile) and move from `ZqOracle.lean`, and `addOracleMat_mulVec_apply` moves from
+    `ZqSimulation.lean`; a caller that names the modulus explicitly replaces `(q := q)` with
+    `(G := ZMod q)`;
+  - the additive query model: `addState`, `AddComputesWithErrorOn`, `addSuccessProbOn`,
+    `AddSolvesWithErrorOn`, `AddQueryCounts`, `addQQueryOn`;
+  - the two models simulate each other at two queries per query with the same output
+    distribution, for every function and relation: `simAddAlg` (native simulates additive,
+    `prob_simAddAlg`, `AddComputesWithErrorOn.simAddAlg`, `AddSolvesWithErrorOn.simAddAlg`) and
+    `simTransAddAlg` (additive simulates native); `qQueryOn ≤ 2·addQQueryOn` and
+    `addQQueryOn ≤ 2·qQueryOn` (`qQueryOn_le_two_mul_addQQueryOn`,
+    `addQQueryOn_le_two_mul_qQueryOn`);
+  - instances include XOR of `m`-bit strings (`G = Fin m → ZMod 2`) and the adjacency-array oracle
+    of Apers and Lee, *Quantum complexity of minimum cut* (`G = ZMod n × (Fin m → ZMod 2)`).
+
 - Adds subroutines for the graph collision algorithm of Cornelissen, Gilani, Kintali, Le Gall,
   Patro and Zhou, all general and part of the quantum aggregate:
   - adaptive programs with fixed budgets (`Quantum/Program.lean`): finite trees of realizable
