@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this library, please cite it using this metadata and the release or commit used."
 title: "Quantum query complexity in Lean"
 type: software
-version: 0.1.0
+version: 0.2.0
 authors:
   - family-names: Lee
     given-names: Troy
