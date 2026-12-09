@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Adds extended learning graphs (Carette, Laurière and Magniez, STACS 2017, Definitions 3.1–3.2
   and Theorem 3.3) for promise problems (`LearningGraph/Extended.lean`): `ExtLearningGraph`, with
