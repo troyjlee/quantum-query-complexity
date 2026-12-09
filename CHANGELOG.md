@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+- Adds word-XOR queries, for the welded trees lower bound of Carolan, Childs, Coudron, Gilani,
+  Miloschewsky and Podder, in the quantum aggregate:
+  - the word oracle `|i, a⟩ ↦ |i, a ⊕ x i⟩` on words `Hot κ` (`Quantum/WordOracle.lean`), unitary,
+    with the idle index and the blank answer fixed; runs (`wordState`), relational success
+    (`wordSuccessProb`) and its average (`FinDist.avgWordSuccessProb`); the purification
+    `FinDist.jointWordState`, which follows the algorithm and whose masked squared norm is the
+    average success; the controlled word query at the cost of one query (`ctrlWordQuery`); the
+    one-hot oracle as the word oracle of the one-hot codes; forward and inverse queries to a
+    permutation as one word query (`permWordInput`);
+  - the word oracle and the value oracle simulate each other at two queries per query
+    (`Quantum/WordSimulation.lean`): `exists_wordSim_of_value` for an injective encoding and
+    `exists_valueSim_of_word` for any encoding, with success transported exactly for every input
+    and every relation on outputs.
+  The welded trees prototype in the problems repository (`WeldedTrees/WordOracle.lean`) defines
+  eight of these names under `open QuantumQueryComplexity`; it should delete its copies when its
+  library pin moves past this change.
+
 ## 0.2.0
 
 - Adds extended learning graphs (Carette, Laurière and Magniez, STACS 2017, Definitions 3.1–3.2
