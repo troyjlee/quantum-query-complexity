@@ -30,7 +30,7 @@ contains **exactly one** oracle factor and satisfies
   identity: the physical query is spent on the idle index.
 
 So one physical query implements the controlled logical query, which is what
-phase detection will need, and what makes an idle query available for padding a
+phase detection uses, and what makes an idle query available for padding a
 schedule by one (`padOne`; padding by two needs no workspace at all, see
 `QRoutine.padTwo`).
 
