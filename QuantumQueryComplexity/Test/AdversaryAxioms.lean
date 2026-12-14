@@ -18,9 +18,12 @@ group with their two-query simulations (`Quantum/AddOracle`, `Quantum/AddSimulat
 duals (`LearningGraph/ArcSystem`), extended learning graphs (`LearningGraph/Extended`), algorithms at a fixed budget from promise duals with their
 amplification (`Quantum/DualAlgorithm`), and the standard XOR model on the literal basis
 `ι × Bool × W` with its equivalence to the library's XOR model (`Quantum/PlainOracle`,
-`Quantum/PlainSimulation`), transducers [BJY23, Theorem 5.5] (`Quantum/Transducer`), and
+`Quantum/PlainSimulation`), transducers [BJY23, Theorem 5.5] (`Quantum/Transducer`),
 reads-controlled unitaries, decision trees and derived oracles (`Quantum/ReadGadget`,
-`Quantum/DecisionTree`).
+`Quantum/DecisionTree`), and the zero-error lower-bound tools: factorized phase matrices
+(`Quantum/LowerBound/PhaseMatrix`), the Fourier support of acceptance probabilities
+(`Quantum/LowerBound/PhaseSupport`), product overlaps (`Quantum/LowerBound/ProductOverlap`), and
+stopping algorithms (`Quantum/Stopping`).
 -/
 
 open QuantumQueryComplexity.AxiomAudit
@@ -46,7 +49,13 @@ open QuantumQueryComplexity.AxiomAudit
     QuantumQueryComplexity.Quantum.DualAlgorithm,
     QuantumQueryComplexity.Quantum.Transducer,
     QuantumQueryComplexity.Quantum.ReadGadget,
-    QuantumQueryComplexity.Quantum.DecisionTree]
+    QuantumQueryComplexity.Quantum.DecisionTree,
+    QuantumQueryComplexity.Quantum.LowerBound.PhaseMatrix,
+    QuantumQueryComplexity.Quantum.LowerBound.PhaseSupport,
+    QuantumQueryComplexity.Quantum.LowerBound.ProductOverlap,
+    QuantumQueryComplexity.Quantum.Stopping.PrefixLaw,
+    QuantumQueryComplexity.Quantum.Stopping.Program,
+    QuantumQueryComplexity.Quantum.Stopping.Measured]
   pins [
     QuantumQueryComplexity.advDual_eq_advPM,
     QuantumQueryComplexity.advPM_composeFun_eq,
@@ -105,4 +114,23 @@ open QuantumQueryComplexity.AxiomAudit
     QuantumQueryComplexity.ReadTree.realizes,
     QuantumQueryComplexity.exists_treeSim,
     QuantumQueryComplexity.Realizes.treeSim,
-    QuantumQueryComplexity.exists_readsSim]
+    QuantumQueryComplexity.exists_readsSim,
+    QuantumQueryComplexity.PhaseMatrix.decode_card_le,
+    QuantumQueryComplexity.PhaseMatrix.exists_thinned,
+    QuantumQueryComplexity.PhaseMatrix.card_le_of_large_diagonals,
+    QuantumQueryComplexity.ProductOverlap.affinity_le_of_moments,
+    QuantumQueryComplexity.ProductOverlap.product_overlap_test,
+    QuantumQueryComplexity.AffineFamily.mem_of_torusCoeff_accept_ne_zero,
+    QuantumQueryComplexity.AffineFamily.exists_truncated_accept,
+    QuantumQueryComplexity.AffineFamily.exists_large_history_pair,
+    QuantumQueryComplexity.qProb_simValueToZq,
+    QuantumQueryComplexity.qProb_addToZq,
+    QuantumQueryComplexity.PrefixLaw.expected_eq_tsum_haltAt,
+    QuantumQueryComplexity.PrefixLaw.expected_eq_top,
+    QuantumQueryComplexity.PrefixLaw.le_avg_expected,
+    QuantumQueryComplexity.PrefixLaw.expected_postQuery,
+    QuantumQueryComplexity.StepLaw.le_avg_expected,
+    QuantumQueryComplexity.Prog.law_cutoff_le,
+    QuantumQueryComplexity.Prog.zeroError_toPrefixLaw,
+    QuantumQueryComplexity.MeasuredAlg.prob_compile,
+    QuantumQueryComplexity.MeasuredAlg.toPrefixLaw]

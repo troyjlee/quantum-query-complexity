@@ -59,6 +59,7 @@ import QuantumQueryComplexity.Quantum.LowerBound.OutputBool
 import QuantumQueryComplexity.Quantum.LowerBound.Main
 import QuantumQueryComplexity.Quantum.LowerBound.MainBool
 import QuantumQueryComplexity.Quantum.LowerBound.WeightedCounting
+import QuantumQueryComplexity.Quantum.LowerBound.ProductOverlap
 import QuantumQueryComplexity.Quantum.AcceptanceA
 import QuantumQueryComplexity.Quantum.Relation
 import QuantumQueryComplexity.Quantum.Amplitude.Geometry
@@ -111,6 +112,9 @@ import QuantumQueryComplexity.Quantum.Walk.MNRS
 import QuantumQueryComplexity.Quantum.Walk.Chain
 import QuantumQueryComplexity.Quantum.Walk.Approx
 import QuantumQueryComplexity.Quantum.Program
+import QuantumQueryComplexity.Quantum.Stopping.PrefixLaw
+import QuantumQueryComplexity.Quantum.Stopping.Program
+import QuantumQueryComplexity.Quantum.Stopping.Measured
 import QuantumQueryComplexity.Quantum.Amplitude.Median
 import QuantumQueryComplexity.Quantum.Amplitude.LabelSearch
 import QuantumQueryComplexity.Quantum.Amplitude.CoherentPrep

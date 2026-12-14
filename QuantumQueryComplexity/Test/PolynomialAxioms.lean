@@ -1,10 +1,11 @@
 import QuantumQueryComplexity.Test.AxiomSupport
 import QuantumQueryComplexity.Test.PolynomialMethod
 import QuantumQueryComplexity.Test.AlphabetPolynomial
+import QuantumQueryComplexity.Test.ZeroErrorLower
 set_option linter.style.header false
 
 /-!
-# Axiom audit: the polynomial method (core)
+# Axiom audit: the polynomial method (core) and mixed differences on a finite torus
 
 Run on every CI run, directly:
 
@@ -26,7 +27,10 @@ open QuantumQueryComplexity.AxiomAudit
     QuantumQueryComplexity.Polynomial.Markov,
     QuantumQueryComplexity.Polynomial.IntegerGrid,
     QuantumQueryComplexity.Test.PolynomialMethod,
-    QuantumQueryComplexity.Test.AlphabetPolynomial]
+    QuantumQueryComplexity.Test.AlphabetPolynomial,
+    QuantumQueryComplexity.Polynomial.CyclicCharacter,
+    QuantumQueryComplexity.Polynomial.FiniteTorusDifference,
+    QuantumQueryComplexity.Test.ZeroErrorLower]
   pins [
     QuantumQueryComplexity.QAlg.exists_probability_polynomial,
     QuantumQueryComplexity.exists_xor_probability_polynomial,
@@ -41,7 +45,16 @@ open QuantumQueryComplexity.AxiomAudit
     QuantumQueryComplexity.natDegree_ge_of_center_bump,
     QuantumQueryComplexity.AlphabetPolynomialAcceptance.one_le_qQueryOn_indicator,
     QuantumQueryComplexity.AlphabetPolynomialAcceptance.bernstein_T₅,
-    QuantumQueryComplexity.AlphabetPolynomialAcceptance.center_bump_cubic]
+    QuantumQueryComplexity.AlphabetPolynomialAcceptance.center_bump_cubic,
+    QuantumQueryComplexity.norm_altSum_le,
+    QuantumQueryComplexity.exists_large_frequency,
+    QuantumQueryComplexity.le_norm_of_mem_largeFreq,
+    QuantumQueryComplexity.ZeroErrorAcceptance.simulation_nonblank,
+    QuantumQueryComplexity.ZeroErrorAcceptance.interfering_histories,
+    QuantumQueryComplexity.ZeroErrorAcceptance.separated_histories,
+    QuantumQueryComplexity.ZeroErrorAcceptance.coins_timeout,
+    QuantumQueryComplexity.ZeroErrorAcceptance.coins_expected,
+    QuantumQueryComplexity.ZeroErrorAcceptance.forever_expected]
 
 /-! ## The failure paths are exercised -/
 

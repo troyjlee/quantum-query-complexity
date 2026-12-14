@@ -121,8 +121,9 @@ infimum defining query complexity.
 | Strong duality and composition | `Duality/`, `Composition/`, `Relational/`, `DualCompose` |
 | Reusable dual constructions | `HasDual`, `Weighted*`, `Promise/`, `Scan/`, `Adaptive`, `DecisionTree`, `PredictionTree*`, `TreeSearch/`, `LearningGraph/` (including block arc systems, `BlockSys`, and extended learning graphs, `ExtLearningGraph`) |
 | Quantum states, algorithms and extraction | `Quantum/FiniteHilbert`, `Oracle`, `Algorithm`, `Complexity`, `UniformExtraction`, `UniformHasDual`, `DualAlgorithm` |
-| Lower bounds and oracle simulations | `Quantum/LowerBound/`, `Characterization`, `Simulation`, `OneHot*` |
-| Polynomial method | `Polynomial/` (including Markov/Bernstein and integer-grid bounds), `Quantum/PolynomialMethod`, `XorPolynomialMethod`, `PolynomialLowerBound`, `AlphabetPolynomialMethod` |
+| Lower bounds and oracle simulations | `Quantum/LowerBound/` (including phase-support and phase-matrix tools), `Characterization`, `Simulation`, `OneHot*` |
+| Random numbers of queries, expected cost and zero error | `Quantum/Stopping/` |
+| Polynomial method | `Polynomial/` (including Markov/Bernstein, integer-grid and finite-torus bounds), `Quantum/PolynomialMethod`, `XorPolynomialMethod`, `PolynomialLowerBound`, `AlphabetPolynomialMethod` |
 | Amplification, estimation and search | `Quantum/Amplitude/`, `RobustSearch/`, `Walk/` |
 | Transducers, read gadgets and derived oracles | `Quantum/Transducer`, `Quantum/ReadGadget`, `Quantum/DecisionTree` |
 | Joint states, conditional resampling and comparison of computations | `Quantum/JointState/`, `Quantum/Records/`, `Quantum/Transfer/` |
