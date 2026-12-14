@@ -135,6 +135,8 @@ import QuantumQueryComplexity.Quantum.AcceptanceO
 import QuantumQueryComplexity.Quantum.AcceptanceQ
 import QuantumQueryComplexity.Quantum.Characterization
 import QuantumQueryComplexity.Quantum.LowerBound.Rect
+import QuantumQueryComplexity.Quantum.LowerBound.PhaseMatrix
+import QuantumQueryComplexity.Quantum.LowerBound.PhaseSupport
 import QuantumQueryComplexity.Quantum.EDApplications
 import QuantumQueryComplexity.Quantum.KDApplications
 import QuantumQueryComplexity.Quantum.LDSApplications
@@ -151,6 +153,8 @@ import QuantumQueryComplexity.Quantum.PolynomialLowerBound
 import QuantumQueryComplexity.Quantum.AlphabetPolynomialMethod
 import QuantumQueryComplexity.Polynomial.Markov
 import QuantumQueryComplexity.Polynomial.IntegerGrid
+import QuantumQueryComplexity.Polynomial.CyclicCharacter
+import QuantumQueryComplexity.Polynomial.FiniteTorusDifference
 import QuantumQueryComplexity.Quantum.Records.BooleanDegree
 
 /-!
@@ -170,8 +174,13 @@ alphabet in the one-hot variables `δ_{i,j} = [a i = j]`; `Quantum/Records/Boole
 re-derives the amplitude bound from the record decomposition of the uniform distribution), with
 the approximation theory it needs (`Polynomial/Markov.lean`: Markov's and Bernstein's
 inequalities; `Polynomial/IntegerGrid.lean`: two explicit cases of Paturi's theorem), block
-arc systems for promise duals (`LearningGraph/BlockSys.lean`), and extended learning graphs
-(`LearningGraph/Extended.lean`).
+arc systems for promise duals (`LearningGraph/BlockSys.lean`), extended learning graphs
+(`LearningGraph/Extended.lean`), and the tools for one-sided and
+zero-error lower bounds: mixed differences on a finite torus
+(`Polynomial/FiniteTorusDifference.lean`), the Fourier support of acceptance probabilities on affine
+families (`Quantum/LowerBound/PhaseSupport.lean`), factorized phase matrices
+(`Quantum/LowerBound/PhaseMatrix.lean`), and algorithms with a random number of queries
+(`Quantum/Stopping/`).
 
 `Test/LibraryBoundary.lean` checks that this library's imports stay within
 Lean, Mathlib, and `QuantumQueryComplexity`.

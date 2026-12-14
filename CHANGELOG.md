@@ -19,6 +19,36 @@
   eight of these names under `open QuantumQueryComplexity`; it should delete its copies when its
   library pin moves past this change.
 
+- Adds tools for one-sided and zero-error quantum query lower bounds (groundwork for the zero-error
+  lower bound for simple global minimum cut in `cut-query-complexity`):
+  - `Polynomial/CyclicCharacter.lean`: the cyclic absolute value `zcyc` on `ℤ/q` and the chord of
+    the standard character, `4 |u|_q / q ≤ |1 - χ(u)| ≤ 2π |u|_q / q`; elementary facts on the
+    character in the namespace `CyclicCharacter`.
+  - `Polynomial/FiniteTorusDifference.lean`: if `p : (ℤ/q)^κ → ℂ` is bounded by one and every
+    frequency with a nonzero coefficient has at most `|κ| / 2` coordinates above `⌊q / 2¹⁶⌋`, its
+    normalized alternating sum over the Boolean cube is at most `4^{-|κ|}` (`norm_altSum_le`,
+    `exists_large_frequency`), for every modulus `q ≥ 2`.
+  - `Quantum/LowerBound/PhaseSupport.lean`: on an affine family of oracle inputs over `ℤ/q`
+    (`AffineFamily`), every frequency of the averaged acceptance probability in the parameter is
+    the difference of the frequencies of two histories with a common endpoint in the inaccessible
+    Fourier register (`mem_of_torusCoeff_accept_ne_zero`), with the discarding of a small amount of
+    squared amplitude (`exists_truncated_accept`), the combination with the torus estimate
+    (`exists_large_history_pair`), and adapters for the value oracle (`qProb_simValueToZq`, two
+    phase queries per query) and the additive oracle (`qProb_addToZq`, one).
+  - `Quantum/LowerBound/PhaseMatrix.lean`: a factorized phase matrix of small total off-diagonal
+    energy with many large diagonal entries is small (`PhaseMatrix.card_le_of_large_diagonals`). The
+    decoding and thinning lemmas (`decode_card_le`, `exists_thinned`, `exists_pow_far`, ...) come
+    from `cut-query-complexity`, with unchanged statements up to classical decidability.
+  - `Quantum/LowerBound/ProductOverlap.lean`: the overlap test for a product distribution from two
+    character means (`ProductOverlap.product_overlap_test`).
+  - `Quantum/Stopping/`: algorithms with a random number of queries (`PrefixLaw`, `StepLaw`), their
+    expected cost in `ℝ≥0∞`, zero error, and the conversion of a distributional one-sided lower
+    bound into a lower bound on the expected cost on the null distribution alone
+    (`PrefixLaw.le_avg_expected`); instances for measured computations with persistent quantum
+    memory (`MeasuredAlg.toPrefixLaw`) and for finite adaptive programs (`Prog.toPrefixLaw`).
+  - Acceptance checks in `Test/ZeroErrorLower.lean`; audited and pinned in
+    `Test/AdversaryAxioms.lean` and `Test/PolynomialAxioms.lean`.
+
 ## 0.2.0
 
 - Adds extended learning graphs (Carette, Laurière and Magniez, STACS 2017, Definitions 3.1–3.2

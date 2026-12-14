@@ -11,11 +11,13 @@ import QuantumQueryComplexity.Test.RobustSearch
 import QuantumQueryComplexity.Test.QuantumWalk
 import QuantumQueryComplexity.Test.TreeSearch
 import QuantumQueryComplexity.Test.Transducer
+import QuantumQueryComplexity.Test.ZeroErrorLower
 
 /-!
 # Quantum query regression checks
 
 The default build checks the library's import boundaries and the existing
 polynomial-method, amplitude, robust-search, quantum-walk, tree-search and
-transducer statement tests. CI also runs the axiom audit drivers directly.
+transducer statement tests, and the acceptance checks of the zero-error
+lower-bound tools. CI also runs the axiom audit drivers directly.
 -/
