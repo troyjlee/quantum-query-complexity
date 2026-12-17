@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Adds word-XOR queries, for the welded trees lower bound of Carolan, Childs, Coudron, Gilani,
   Miloschewsky and Podder, in the quantum aggregate:
